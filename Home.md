@@ -1,1 +1,20 @@
-Welcome to the Rife-Frequency-Generator-Mobile-Application wiki!
+# Research home
+
+AppStack is investigating an open-source mobile frequency generator. This notebook records what sources claim, what we know, what remains unknown, and what must be resolved before implementation.
+
+Updated: 22 October 2026. Stage: research and requirements gathering. No project measurements have been performed.
+
+## Contents
+
+1. [Project scope](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Project-Scope)
+2. [Historical research](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Historical-Research)
+3. [Source library](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Source-Library)
+4. [Findings and uncertainties](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Findings-and-Uncertainties)
+5. [Existing machine investigation](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Existing-Machine-Investigation)
+6. [Mobile capabilities](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Mobile-Capabilities)
+7. [Hardware and electrical safety](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Hardware-and-Electrical-Safety)
+8. [Development readiness and backlog](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Development-Readiness)
+
+Use the [research entry template](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Research-Entry-Template). Reference sources by ID, preserve disagreements, and update requirements when evidence changes.
+
+The files in `docs/wiki/` are the version-controlled source for the wiki. Submit changes through repository pull requests, then synchronize approved pages. Until synchronization is available, this notebook remains usable in the main repository.
