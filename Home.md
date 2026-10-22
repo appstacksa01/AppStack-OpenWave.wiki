@@ -2,7 +2,7 @@
 
 AppStack is investigating an open-source mobile frequency generator. This notebook records what sources claim, what we know, what remains unknown, and what must be resolved before implementation.
 
-Updated: 22 October 2026. Stage: research and requirements gathering. No project measurements have been performed.
+Updated: 22 October 2026. Stage: research and requirements gathering. The reference model has been identified from owner photographs and an audio sample has been analysed locally. No hardware output measurements have been performed.
 
 ## Contents
 
@@ -14,6 +14,9 @@ Updated: 22 October 2026. Stage: research and requirements gathering. No project
 6. [Mobile capabilities](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Mobile-Capabilities)
 7. [Hardware and electrical safety](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Hardware-and-Electrical-Safety)
 8. [Development readiness and backlog](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Development-Readiness)
+9. [Audio sample analysis](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Audio-Sample-Analysis)
+10. [Software and supplier research](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Software-and-Supplier-Research)
+11. [Test equipment research](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Test-Equipment-Research)
 
 Use the [research entry template](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Research-Entry-Template). Reference sources by ID, preserve disagreements, and update requirements when evidence changes.
 
