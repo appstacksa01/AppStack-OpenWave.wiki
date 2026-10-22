@@ -2,7 +2,7 @@
 
 AppStack is investigating an open-source mobile frequency generator. This notebook records what sources claim, what we know, what remains unknown, and what must be resolved before implementation.
 
-Updated: 22 October 2026. Stage: research and requirements gathering. The reference model has been identified from owner photographs and an audio sample has been analysed locally. No hardware output measurements have been performed.
+Updated: 22 October 2026. Stage: licences and initial file contract merged; backend-processing architecture and compulsory coding/testing standards prepared for review. The reference model has been identified from owner photographs and an audio sample has been analysed locally. No application or hardware output has been verified. Start with the [file-only implementation decision](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Development-Readiness#file-only-prototype-decision).
 
 ## Contents
 
@@ -19,10 +19,12 @@ Start with [research progress and answered questions](https://github.com/appstac
 9. [Audio sample analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis)
 10. [Software and supplier research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Software-and-Supplier-Research)
 11. [Test equipment research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Test-Equipment-Research)
-12. [Proposed signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification)
+12. [First prototype signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification)
 13. [Repeatable signal verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan)
 14. [Frequency-list review](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Frequency-List-Review)
 15. [Audio-format research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Format-Research)
+
+Implementation references: [coding and testing standards](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Coding-Standards.md) and [backend architecture](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Architecture.md).
 
 Use the [research entry template](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Entry-Template). Reference sources by ID, preserve disagreements, and update requirements when evidence changes.
 

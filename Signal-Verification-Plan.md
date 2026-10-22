@@ -1,42 +1,46 @@
-# Repeatable signal verification plan
+# First prototype verification plan
 
-Draft v0.1 — 22 October 2026. Applies to the [proposed specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification). **All OpenWave application tests below are planned, not run: no application exists yet.** The private MP3 analysis is a separate completed investigation, not a test of OpenWave.
+Version 0.3 — 22 October 2026. Applies to the [first prototype specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification), with backend generation and compulsory frontend/backend unit tests. **All application checks below are planned, not run: no application exists yet.** The private MP3 analysis is separate research, not an OpenWave test result.
 
-## Test records
+## Records and independent checks
 
-Every run must record application commit/version, export settings, full neutral test sequence, OS/runtime, checker and dependency versions, estimator/method, artifact checksums, expected/actual results, and pass/fail with limitations. Use independent analysis of exported samples; an on-screen waveform is not output verification.
+Record application commit, backend/worker version and runtime/configuration, OS/browser versions, device model, settings, complete synthetic input, checker/dependency versions, expected/actual results and downloaded artifact checksums. Report failures and inconclusive checks explicitly. Use a separate WAV reader and independently written mathematical/signal analysis rather than importing the generator as the expected-value oracle. An on-screen plot does not verify the file. A second reviewer must reproduce the release checks and record findings before the first release.
 
-## Synthetic test cases
+## Mandatory test layers
 
-Use 20, 125.5, 500, 1,000, and 10,000 Hz sine tones, each 10 seconds, at amplitude 0.25. Run at both proposed sample rates and channel modes. These are engineering test frequencies without condition labels.
+Follow the [coding standards](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Coding-Standards.md): meaningful frontend and backend unit tests are compulsory for every new/changed behaviour, with regression tests for fixes. Frontend tests cover editing, validation, job/network states and downloads; backend tests cover numerical/domain logic and job services. Both suites must run for implementation PRs. Add actual API/queue/worker/storage contract and integration tests, browser end-to-end tests and independent numerical verification. No one layer substitutes for another. Introduce CI and strict type/lint/format/build checks alongside the first runnable scaffolding; no checks are claimed implemented yet.
 
-Add a three-step sequence: 125.5 Hz for 1.25 s, 500 Hz for 2.5 s, and 1,000 Hz for 1.75 s. The total is 5.5 s. Include fractional-frame duration cases and a long streaming export after resource limits are specified.
+## Synthetic cases
 
-| Test | Method | Proposed acceptance |
-| --- | --- | --- |
-| Container | Decode with a separate reader; inspect header and payload | PCM16 WAV, chosen rate/channels, valid payload length |
-| Timing | Count frames and compare cumulative boundaries | Total and each boundary equal floor(cumulative duration * sample rate + 0.5) |
-| Sine frequency | Analyse middle 8 seconds, excluding transitions; use a documented fitted/phase or interpolated spectral estimator | Error <= max(0.02 Hz, 0.005% of requested frequency); estimator uncertainty <= one third of tolerance, otherwise inconclusive |
-| Sine amplitude/shape | Compare settled samples against the quantized mathematical sine at the declared phase | Absolute error <= 2 PCM16 least-significant steps; account for time alignment explicitly |
-| Stereo | Compare samples directly | Channels sample-identical in duplicate-stereo mode |
-| Headroom | Inspect all samples | No clipping; values within declared amplitude plus quantization tolerance |
-| Transitions | Inspect first/last samples and envelope; check step boundaries | Correct phase/envelope policy, no extra/missing frames, zero first/last step samples within one quantization step |
-| Repeatability | Export identical settings twice with the same app version | PCM payloads identical; variable metadata excluded from comparison |
-| Invalid input | Exercise nonfinite values, invalid ranges, malformed imports, and unsupported settings | Clear rejection; no silently substituted signal or incomplete file presented as valid |
-| Resource handling | Test documented size/time limits, cancellation, and storage failure | Clean completion or reported failure; incomplete export never presented as complete |
+- Generate 10-second sine steps at 20, 125.5, 500, 1,000 and 10,000 Hz, amplitude 0.25, at both sample rates and both channel modes.
+- Generate 125.5 Hz for 1.25 s, 500 Hz for 2.5 s and 1,000 Hz for 1.75 s. Expect 242,550 frames at 44.1 kHz and 264,000 at 48 kHz, with boundaries calculated cumulatively.
+- Exercise fractional frames: three 0.100010 s steps produce cumulative boundaries 4,410 / 8,821 / 13,231 at 44.1 kHz, and 4,800 / 9,601 / 14,401 at 48 kHz. One 0.100625 s step at 44.1 kHz rounds 4,437.5625 to 4,438 frames; one 0.100500 s step rounds 4,432.05 to 4,432. Add 0.105 s at 44.1 kHz to check an exact half-frame rounds 4,630.5 up to 4,631.
+- Exercise the limits: one 300-second step and 100 three-second steps, including 48 kHz duplicate stereo. Expect 14,400,000 frames and 57,600,044 bytes for either maximum-duration stereo file. Also test 0.1-second steps, amplitude 0.8 and a small positive amplitude that quantizes to silence.
 
-These tolerances are design proposals. Resolve numeric-method details and platform feasibility before accepting them.
+## Acceptance
 
-## Square-wave review
+| Check | Required result |
+| --- | --- |
+| Container | Independent reader accepts PCM16 WAV; canonical 44-byte header and every size/rate/channel/alignment field match the specification and actual payload |
+| Timing | Exact total frames and cumulative boundaries; no extra frames or repeated steps |
+| Frequency | Analyse the middle 8 s of each 10 s tone with a documented fitted/phase or interpolated spectral estimator; error <=max(0.02 Hz, 0.005% of requested Hz); estimator uncertainty <=one third of tolerance, otherwise inconclusive |
+| Shape/amplitude/envelope | Compare backend artifact samples in short fixtures to an independent implementation of the specified sine, fade and PCM rounding; error <=2 PCM16 LSB, including fade endpoints and reset phase; use this tolerance across backend runtimes |
+| Headroom/stereo | No clipping; absolute PCM <=ceil(32767 * amplitude), and duplicate channels exactly match |
+| Repeatability | Identical requests to the same backend version/runtime produce identical complete WAV bytes across frontend browsers; playback sample rate/volume do not alter bytes |
+| JSON round trip | Save/load preserves settings, ordered steps and optional source; regenerated PCM matches within the same runtime |
+| Invalid input | Each specified invalid class, unsupported schema/unknown fields, malformed JSON and numerical limit violation is rejected with a useful field/step error; loaded invalid files do not replace existing edits |
+| Resource handling | Backend rejects >100 steps, >300 total seconds, >1 MiB JSON and calculated WAV >64 MiB before admission/allocation; test queue/concurrency/time/storage limits and worker failure; no partial file becomes available |
+| Job lifecycle | Integration tests prove isolated access, duplicate delivery handling, atomic cancellation/completion, crash/recovery, failure cleanup and retention expiry; completed means a closed, size-checked artifact |
+| User workflow | Add/edit/remove/reorder, unsaved-change confirmation, progress/cancel, keyboard/touch, service/network failure, expiry and browser download work on the declared matrix; source strings are rendered as text |
 
-After the harmonic algorithm is specified, test 20, 125.5, 500, and 1,000 Hz with 50% duty cycle. Compare against an independent implementation of the reviewed band-limited reference; inspect odd-harmonic amplitudes, unwanted aliases, normalization, and transitions. Publish numeric harmonic/alias tolerances before claiming this feature passes. Do not test it against an unattainable ideal discontinuous square wave.
+At the current duration/rate/channel limits, valid WAVs cannot reach 64 MiB. Check the file-cap guard independently with a synthetic size calculation instead of pretending a valid sequence exceeds it. Test duration precision using values such as 0.1000001 (reject), and accept ordinary six-decimal values without floating-point validation artefacts. Include NaN/Infinity through the generator API; they are not valid JSON numbers.
 
-## Actual playback and hardware: separate stage
+Use an independent reader to decode the largest backend exports. Record worker elapsed time, memory/storage behaviour and API responsiveness while rendering under the configured concurrency. Test early/late cancellation, service disconnection, worker termination, queue/storage errors and simulated allocation failure. Verify that no generation/encoding implementation is imported into the frontend bundle and that no sample loops execute in browser/API request handlers. On each target device, verify download checksum/size and memory/failure behaviour without claiming a universal bound. The app cannot confirm successful browser storage; verify saved files manually and report blocked/cancelled downloads accurately.
 
-A valid WAV file does not verify a phone, adapter, USB player, or electrode output. For a named output path, document hardware/firmware, audio routing, volume, processing, load, instruments, calibration, and uncertainty. Measure frequency, level, distortion, timing, and route-change behaviour as applicable.
+## Release gate
 
-USB-player compatibility needs a matrix of WAV/MP3 formats and observed outcomes. The owner's supplied MP3 establishes its encoding, not proof that all players accept that encoding.
+Publish actual commands, results and outstanding limitations, not just this plan. Both unit suites and applicable CI checks must pass. Before a first release, all applicable acceptance checks and the second review must pass, or maintainers must approve a documented scope revision; scope revision does not waive compulsory unit tests. Confirm dependency licences, service access/retention/resource settings, installation/build instructions and source licence notices. No investigation becomes complete solely because this specification is merged.
 
-For app competitors, capture known test tones from their actual outputs before assessing accuracy. Store displays and advertising are feature descriptions, not measurements.
+## Playback and hardware remain separate
 
-Unknown Electro-Med outputs require a qualified bench setup review under INV-06. No people form part of a test circuit.
+A valid WAV does not verify a phone, adapter, USB player or electrode output. Actual playback measurements require a named output path, settings, load, instruments, calibration and uncertainty. Electro-Med format compatibility needs observed results for a defined player/revision. The supplied MP3 establishes its own encoding, not player compatibility. Unknown outputs require qualified setup review under INV-06; people are never part of the test circuit.

@@ -15,9 +15,9 @@ Updated: 22 October 2026. This page distinguishes answered research questions fr
 
 See [audio analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis), [frequency-list review](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Frequency-List-Review), and [audio-format research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Format-Research).
 
-## Proposed, not verified
+## Specified, not verified
 
-The [draft signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification) proposes PCM16 WAV at 44.1/48 kHz, mono or duplicate stereo, sine signals at 20 Hz–10 kHz, and a narrower initial square-wave range. Its [verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan) contains repeatable acceptance methods. These are draft design targets. No application has passed them.
+The v0.3 [signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification) keeps sine-only PCM16 WAV at 44.1/48 kHz, mono/duplicate stereo, 20 Hz–10 kHz, 100 steps/five minutes and exact timing/fades/JSON, but requires backend worker generation and an editor-only frontend. SOLID and meaningful frontend/backend unit tests are compulsory. Square waves remain deferred. PR #4 established licensing; this architecture/standards revision awaits its own review/merge. No application has passed the [verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan).
 
 We have not established the existing player's accepted WAV bit depths/rates/channel combinations or the actual waveform at its outputs.
 
@@ -28,20 +28,20 @@ We have not established the existing player's accepted WAV bit depths/rates/chan
 | INV-01: Reference documentation | Partial: model, labels and owner workflow recorded | Manual/revision, file formats and input specifications |
 | INV-02: Historical research | Partial: primary claims and critical account located | Jones report and underlying investigation review |
 | INV-03: Hardware characterization | Not measured | Qualified protocol, equipment, load-defined results |
-| INV-04: Mobile platform | Partial: official Android guidance and candidate approaches | Platform choice, device matrix, route verification |
+| INV-04: Mobile platform | Browser selected for first file-only milestone in specification PR | Actual browser/device checks; physical route verification separate |
 | INV-05: Hardware boundary | Partial: candidate instruments/interfaces documented | Decide what external hardware is required |
 | INV-06: Safety review | Pending | Qualified bench setup and hazard review |
-| INV-07: Prototype specification | Draft ready | Square-wave definition, envelope details, resource limits and acceptance review |
-| INV-08: Licensing | Undecided | Maintainer selects and publishes appropriate licenses |
+| INV-07: Prototype specification | v0.3 backend architecture and mandatory standards prepared for review/merge | Define concrete service contracts/limits, implement with unit/integration tests, independently verify and record release results |
+| INV-08: Licensing | GPL-3.0-only software / CC-BY-SA-4.0 original docs merged in PR #4 | Dependency review during implementation; hardware/third-party rights separate; no AGPL change adopted |
 | INV-09: Lists/software | Partial: actual list structure and provenance inspected | Rights, normalization rules, neutral import schema, software/export checks |
 
-No investigation is marked complete while its original completion criteria remain unmet. See the [backlog](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Development-Readiness).
+Remaining investigation requirements are tracked separately from authorization for the reduced software scope. See the [file-only decision](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Development-Readiness#file-only-prototype-decision).
 
 ## Next practical work
 
-1. Review and settle the generic WAV-generator scope under INV-07; list any hardware-reproduction claims explicitly excluded.
-2. Specify the neutral import schema and ambiguity handling using the list review; use synthetic data for public importer tests.
-3. Decide licensing before implementation contributions.
-4. Establish player compatibility and a qualified bench measurement plan separately.
+1. Review and merge the v0.3 backend architecture and compulsory coding/testing standards.
+2. Scaffold frontend/backend packages and mandatory unit-test/CI tooling; specify the API, job adapters and operational limits.
+3. Build/independently verify the backend renderer, implement the export job service with integration tests, then connect the tested editor. Obtain browser/device results and a second review before release.
+4. Re-estimate funding and maintenance for backend operation. Establish player compatibility and a qualified bench measurement plan separately.
 
 Historical reconstruction and an exhaustive player-format matrix need not prevent a generic export prototype if the maintainer records that reduced scope and the applicable readiness criteria are met.
