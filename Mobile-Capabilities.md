@@ -2,9 +2,9 @@
 
 Status: platform investigation pending; INV-04.
 
-The [audio sample analysis](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Audio-Sample-Analysis) supplies an observed example of a timed sequence, approximately 20 Hz–10 kHz. This range is a sample finding, not an adopted device requirement. Candidate software functions now include frequency-list import, per-step durations, waveform controls, and lossless WAV export. File format and output-path validation remain open.
+The [audio sample analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis) supplies an observed example of a timed sequence, approximately 20 Hz–10 kHz. This range is a sample finding, not an adopted device requirement. Candidate software functions now include frequency-list import, per-step durations, waveform controls, and lossless WAV export. File format and output-path validation remain open.
 
-The [equipment research](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Test-Equipment-Research) also identifies an external-instrument control path for investigation. No phone compatibility or hardware protocol integration has been demonstrated.
+The [equipment research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Test-Equipment-Research) also identifies an external-instrument control path for investigation. No phone compatibility or hardware protocol integration has been demonstrated.
 
 Android documents synthesis-oriented audio APIs and USB audio support [S07–S08]. This supports investigating mobile audio generation, but does not establish a particular phone or adapter's terminal output. iOS API documentation is located for further review [S09].
 

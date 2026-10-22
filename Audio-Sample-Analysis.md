@@ -39,4 +39,4 @@ A candidate bench prototype could support frequency entry/import, dwell times, w
 
 Next: define a documented sequence format; inspect transitions and duty cycle; establish supported WAV parameters; compare synthetic reference files with real output into a test load.
 
-See [existing machine investigation](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Existing-Machine-Investigation) and [development readiness](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Development-Readiness).
+See [existing machine investigation](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Existing-Machine-Investigation) and [development readiness](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Development-Readiness).

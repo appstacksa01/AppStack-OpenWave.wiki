@@ -33,4 +33,4 @@ A frequency alone does not specify an electrical signal. An audio waveform, elec
 
 Recover documentation and license terms lawfully; compare sequence/file formats; determine whether any data can be reused; define a neutral import schema. Health labels must not become validated treatment claims in the app.
 
-See [source library](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Source-Library), entries S13–S15, and INV-07–INV-09.
+See [source library](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Source-Library), entries S13–S15, and INV-07–INV-09.

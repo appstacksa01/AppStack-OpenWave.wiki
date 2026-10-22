@@ -14,7 +14,7 @@ Status: model identified from owner-supplied exterior photographs; manufacturer 
 | RCA outputs labelled frequency counter/oscilloscope | Measurement connections are labelled; loading and scaling unknown |
 | Intensity control, indicators, pause/resume, and mains/high-voltage labels | No calibration, isolation, compliance, or safety certification verified |
 
-The owner recalls software generating an audio file from frequency lists; the application is no longer available. The supplied example is MP3, not WAV. The [local audio analysis](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Audio-Sample-Analysis) documents its digital contents, not the machine's output. Do not infer compatibility or a circuit design from these observations.
+The owner recalls software generating an audio file from frequency lists; the application is no longer available. The supplied example is MP3, not WAV. The [local audio analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis) documents its digital contents, not the machine's output. Do not infer compatibility or a circuit design from these observations.
 
 Personal names, the device serial number, and original photographs are not included in the public notebook.
 

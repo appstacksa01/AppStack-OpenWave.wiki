@@ -16,10 +16,10 @@ We have not yet established a primary-source reconstruction of Rife's apparatus,
 
 ## Modern commercial machines
 
-Owner photographs identify an Electro-Med 235p with Natural Health branding [S11]. Its manufacturer/revision and electrical specifications remain unverified. Its output cannot be inferred from appearance or the Rife label. See the [machine investigation](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Existing-Machine-Investigation); INV-01 and INV-03 remain open for documentation and characterization.
+Owner photographs identify an Electro-Med 235p with Natural Health branding [S11]. Its manufacturer/revision and electrical specifications remain unverified. Its output cannot be inferred from appearance or the Rife label. See the [machine investigation](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Existing-Machine-Investigation); INV-01 and INV-03 remain open for documentation and characterization.
 
 ## Awaiting review
 
 E. T. Jones' 1925 *Report on the Electrical Properties of an Oscilloclast* is available as a scan [S05]. Its measurements and diagrams have not been reliably reviewed. No numerical output specification from it is adopted.
 
-See the [source library](https://github.com/appstacksa01/Rife-Frequency-Generator-Mobile-Application/wiki/Source-Library) for links and review limitations.
+See the [source library](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Source-Library) for links and review limitations.
