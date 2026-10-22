@@ -17,6 +17,8 @@ Updated: 22 October 2026. Stage: research and requirements gathering. The refere
 9. [Audio sample analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis)
 10. [Software and supplier research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Software-and-Supplier-Research)
 11. [Test equipment research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Test-Equipment-Research)
+12. [Proposed signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification)
+13. [Repeatable signal verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan)
 
 Use the [research entry template](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Entry-Template). Reference sources by ID, preserve disagreements, and update requirements when evidence changes.
 

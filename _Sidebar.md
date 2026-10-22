@@ -10,6 +10,8 @@
 - [Software and suppliers](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Software-and-Supplier-Research)
 - [Test equipment](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Test-Equipment-Research)
 - [Mobile capabilities](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Mobile-Capabilities)
+- [Signal specification (draft)](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification)
+- [Signal verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan)
 - [Hardware and safety](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Hardware-and-Electrical-Safety)
 - [Development readiness](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Development-Readiness)
 - [Research entry template](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Entry-Template)
