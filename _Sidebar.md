@@ -1,6 +1,9 @@
 ## Research notebook
 
 - [Home](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Home)
+- [Progress and answered questions](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Progress)
+- [Frequency-list review](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Frequency-List-Review)
+- [Audio-format research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Format-Research)
 - [Project scope](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Project-Scope)
 - [Historical research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Historical-Research)
 - [Source library](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Source-Library)

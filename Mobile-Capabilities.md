@@ -2,6 +2,8 @@
 
 Status: platform investigation pending; INV-04.
 
+[Audio-format research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Format-Research) records official Android sampling guidance and the limits of the supplied background articles. Platform feasibility is partly researched; specific devices, playback routes and reference-player formats still require verification.
+
 A [draft file-export specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification) now proposes PCM16 WAV at 44.1/48 kHz, mono or duplicate stereo, with defined signal and timing targets. Its [verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan) separates exported-file checks from actual playback and electrical measurement. Targets are not implemented or accepted compatibility claims.
 
 The [audio sample analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Sample-Analysis) supplies an observed example of a timed sequence, approximately 20 Hz–10 kHz. This range is a sample finding, not an adopted device requirement. Candidate software functions now include frequency-list import, per-step durations, waveform controls, and lossless WAV export. File format and output-path validation remain open.

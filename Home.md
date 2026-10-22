@@ -6,6 +6,8 @@ Updated: 22 October 2026. Stage: research and requirements gathering. The refere
 
 ## Contents
 
+Start with [research progress and answered questions](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Progress) for the current status and next steps.
+
 1. [Project scope](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Project-Scope)
 2. [Historical research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Historical-Research)
 3. [Source library](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Source-Library)
@@ -19,6 +21,8 @@ Updated: 22 October 2026. Stage: research and requirements gathering. The refere
 11. [Test equipment research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Test-Equipment-Research)
 12. [Proposed signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification)
 13. [Repeatable signal verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan)
+14. [Frequency-list review](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Frequency-List-Review)
+15. [Audio-format research](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audio-Format-Research)
 
 Use the [research entry template](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Research-Entry-Template). Reference sources by ID, preserve disagreements, and update requirements when evidence changes.
 
