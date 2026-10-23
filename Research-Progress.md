@@ -1,6 +1,24 @@
 # Research progress
 
-Updated: 22 October 2026. This page distinguishes research, scaffolding and outstanding verification. The scaffolding PR introduces frontend presentation/backend lifecycle modules and tests; no renderer or export service exists, and no hardware output measurements have been performed.
+Updated: 22 October 2026. The later [desktop-player request](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Desktop-Player) now has an uncommitted implementation: one shared backend engine supports sine/band-limited square/triangle, with local WAV and live streaming through the browser audio adapter. Local checks passed 121 frontend/186 backend tests, 64 independent WAV cases and real HTTP/process streaming checks. Desktop browser smoke checks cover playing, mute, local load and completion. These are software results, not merged release, phone support or physical output. The [earlier audit](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Mobile-Research-Audit.md) retains its original 74/169 and sine-only planning snapshot.
+
+## Concept v0.2 update — 23 October 2026
+
+The [functional specification and Mermaid diagram](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Portable-Concept#concept-v02-functional-specification) record the maintainer's hardware proposal [S56], **under review**: phone → standard UAC DAC → instrumented electronic load; no ESP32/AD9833 baseline. Battery/charging is optional pending measured phone/DAC power needs. The future output module is unspecified and electrodes remain future safety research, with no direct DAC/unvalidated-amplifier connection.
+
+Six critical questions are mapped to the existing investigations; M-Q28 adds charging-port/power/data-role choice and M-Q29 adds packaging feasibility. The 80 x 50 x 20 mm and under 100 g targets remain aspirational. [Status/scope trace](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Mobile-Question-Register#concept-v02-follow-up--23-october-2026) preserves prior ESP32 feasibility without making it a prototype dependency. No components selected, circuits designed, new tests run or measurements recorded. Shared-engine/backend execution remains unchanged.
+
+The next hardware milestone remains laptop/commercial-DAC analog characterisation plus the selected mobile DAC's power/route matrix; use its results before adding a battery, controller or custom output hardware.
+
+Documentation validation for this update passed across 41 Markdown files, 351 local links/anchors, 59 tables, 11 fenced blocks and 56 source IDs; Git whitespace checks passed. Exactly ten existing wiki-source pages changed, with no application/tooling or numerical-result changes. The recorded renderer/checker source hashes still match. No runtime tests or physical measurements were rerun for this documentation-only review; the Mermaid diagram was source-reviewed, not rendered. Earlier audit counts remain historical snapshots. No commit, push or public-wiki synchronization is part of this update.
+
+## Portable research update
+
+The [question register](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Mobile-Question-Register) now tracks 29 subquestions across INV-01–09, retaining its six core classifications and refining physical gates as **BLOCKED — MEASUREMENT REQUIRED** within the earlier hardware/testing category. Android/iPhone USB audio is **ANSWERED — DOCUMENTED** at platform-capability level; actual phone/DAC compatibility is **BLOCKED — HARDWARE OR TESTING**. Native file playback/background handling is **FEASIBLE — NOT YET VERIFIED** in OpenWave. Reference electrical output and list reuse rights remain unresolved. No historical, hardware or medical question was closed by mobile API availability.
+
+The latest [signal/amplification explanation](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Frequency-and-Amplitude) answers the conceptual question: amplification is not required to calculate a frequency. Load-compatible analog output remains unknown. The [ESP32-S3 review](https://github.com/appstacksa01/AppStack-OpenWave/wiki/ESP32-S3-Investigation) documents UAC/external-DAC feasibility and separates it from command-based generation, unresolved iPhone command access and the required engine-execution decision. [Status transitions](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Mobile-Question-Register#status-and-evidence-change-log--22-october-2026) retain previous statuses, evidence limits and next actions. No code, firmware, board selection or new physical test accompanies this review.
+
+The shared engine/principal TypeScript UI direction is unchanged. [ADR-003](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/ADR-003-Desktop-Player.md) selects the browser for this desktop increment and adds its playback adapter; Electron/Tauri/PWA packaging and mobile frameworks remain unselected. The [mobile POC](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Mobile-POC) must reuse the implemented audio contract and validate platform gaps. Local-file playback needs no generator; live custom synthesis still runs in backend processes. On-phone synthesis requires an ADR-001 amendment. Mobile acceptance rows remain unpassed.
 
 ## Questions answered so far
 
@@ -17,7 +35,7 @@ See [audio analysis](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Audi
 
 ## Specified, not verified
 
-The v0.3 [signal specification](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification) keeps sine-only PCM16 WAV at 44.1/48 kHz, mono/duplicate stereo, 20 Hz–10 kHz, 100 steps/five minutes and exact timing/fades/JSON, but requires backend worker generation and an editor-only frontend. SOLID and meaningful frontend/backend unit tests are compulsory. Square waves remain deferred. PR #4 established licensing; PR #5 established backend architecture and standards. Initial presentation/lifecycle unit tests do not establish conformance with the [signal verification plan](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Verification-Plan).
+The [v0.4 working-tree contract](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Signal-Specification) extends the adopted v0.3 sine baseline with explicitly normalized/truncated square/triangle. All original timing/rate/channel/resource limits remain. Sine fixture hashes are unchanged; 64 digital cases pass, with 0 PCM16 LSB maximum error for fully compared fixtures. The [desktop guide](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Desktop-Player.md) distinguishes unit, real-process, independent and manual browser evidence from unresolved release/hardware checks. SOLID/frontend/backend tests remain compulsory. Remote merge/CI outcomes are not inferred from local results.
 
 We have not established the existing player's accepted WAV bit depths/rates/channel combinations or the actual waveform at its outputs.
 
@@ -27,11 +45,11 @@ We have not established the existing player's accepted WAV bit depths/rates/chan
 | --- | --- | --- |
 | INV-01: Reference documentation | Partial: model, labels and owner workflow recorded | Manual/revision, file formats and input specifications |
 | INV-02: Historical research | Partial: primary claims and critical account located | Jones report and underlying investigation review |
-| INV-03: Hardware characterization | Not measured | Qualified protocol, equipment, load-defined results |
-| INV-04: Mobile platform | Browser selected for first file-only milestone in specification PR | Actual browser/device checks; physical route verification separate |
-| INV-05: Hardware boundary | Partial: candidate instruments/interfaces documented | Decide what external hardware is required |
+| INV-03: Hardware characterization | BLOCKED — MEASUREMENT REQUIRED; laptop observation recorded without electrical inference | Analog Output Characterisation protocol, qualified reviewer/equipment and load-defined results |
+| INV-04: Mobile platform | PARTIALLY ANSWERED: file milestone and shared-engine/UI/adapter direction confirmed; official platform capability documented | Framework/capability decisions, identified phone/DAC tests and POC evidence |
+| INV-05: Hardware boundary | PARTIALLY ANSWERED: frequency/amplitude distinction and commercial DAC/ESP32/external-DAC options documented | Measure load/output needs; no amplifier or custom hardware requirement established |
 | INV-06: Safety review | Pending | Qualified bench setup and hazard review |
-| INV-07: Prototype specification | v0.3 backend architecture and mandatory standards prepared for review/merge | Define concrete service contracts/limits, implement with unit/integration tests, independently verify and record release results |
+| INV-07: Prototype implementation | PARTIALLY ANSWERED: renderer evidence plus uncommitted local connected preview; see audit | Review/acceptance, human reproduction, complete release workflow and target-device verification remain |
 | INV-08: Licensing | GPL-3.0-only software / CC-BY-SA-4.0 original docs merged in PR #4 | Dependency review during implementation; hardware/third-party rights separate; no AGPL change adopted |
 | INV-09: Lists/software | Partial: actual list structure and provenance inspected | Rights, normalization rules, neutral import schema, software/export checks |
 
@@ -39,9 +57,13 @@ Remaining investigation requirements are tracked separately from authorization f
 
 ## Next practical work
 
-1. Review and merge the scaffolding, runnable unit suites/CI configuration and [initial service contract](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Service-Contract.md).
-2. Build/independently verify the backend renderer on a new branch, using the defined numerical fixtures.
-3. Implement queue/storage/HTTP adapters and the worker with integration tests, then connect the tested editor. Obtain browser/device results and a second review before release.
-4. Re-estimate funding and maintenance for backend operation. Establish player compatibility and a qualified bench measurement plan separately.
+For the desktop track, the next evidence milestone is laptop sound-card output followed by a compatible USB-C DAC, using identical fixtures and reviewed electronic loads. Follow the [desktop measurement plan](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Desktop-Player.md#short-manual-lab-verification-plan); record physical results separately from passing software tests. Generation, playback and future external hardware interfaces remain independent, so hardware design does not block software work. Use measured results to decide whether additional hardware or a different desktop audio layer is necessary.
+
+This is now formalized as [OpenWave Analog Output Characterisation](https://github.com/appstacksa01/AppStack-OpenWave/wiki/Hardware-and-Electrical-Safety#openwave-analog-output-characterisation), the single next Portable hardware research milestone. Optional ESP32 and independently safety-reviewed Electro-Med comparisons follow their own entry gates; they do not block the laptop/DAC baseline.
+
+1. Review the renderer and existing uncommitted connection work against the [service contract](https://github.com/appstacksa01/AppStack-OpenWave/blob/main/docs/Service-Contract.md), preserving branch/PR policy and independent release verification. No commits or publication are part of this documentation task.
+2. Reuse/review the implemented desktop `AudioOutput` contract for mobile capability validation; assign Android/USB-C iPhone/DAC/instrument identities before choosing native/mobile integration. See POC phase 0.
+3. Obtain browser/mobile/device results and independent review before any relevant release. Cloud CI remains deferred; local checks are compulsory and remote checks must not be labelled passed while blocked.
+4. Re-estimate funding/maintenance separately for backend operation, native adapters, physical testing and eventual distribution. No new budget or hardware purchase is approved here.
 
 Historical reconstruction and an exhaustive player-format matrix need not prevent a generic export prototype if the maintainer records that reduced scope and the applicable readiness criteria are met.
